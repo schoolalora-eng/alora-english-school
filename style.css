@@ -1060,3 +1060,106 @@ a {
         margin-top: 32px;
     }
 }
+
+/* APPLICATION FORM */
+
+.application-form {
+    max-width: 550px;
+    margin: 40px auto 0;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    background: #FAF8FC;
+    border: 1px solid #EAE4F4;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(41, 40, 60, 0.06);
+}
+
+.application-form label {
+    margin-top: 10px;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.application-form input,
+.application-form select {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid #DED6EA;
+    border-radius: 12px;
+    background: white;
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.application-form input:focus,
+.application-form select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(128, 100, 185, 0.12);
+}
+
+.application-form input::placeholder {
+    color: #AAA5B5;
+}
+
+.application-form button {
+    margin-top: 18px;
+    padding: 16px 22px;
+    border: none;
+    border-radius: 30px;
+    background: var(--purple);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.application-form button:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+}
+
+.application-form button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+#form-status {
+    min-height: 22px;
+    margin-top: 8px;
+    color: var(--purple-dark);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.application-form small {
+    margin-top: 5px;
+    color: var(--text);
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* APPLICATION FORM MOBILE */
+
+@media (max-width: 650px) {
+    .application-form {
+        padding: 24px 18px;
+        margin-top: 30px;
+    }
+
+    .application-form input,
+    .application-form select {
+        font-size: 13px;
+    }
+}
