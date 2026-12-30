@@ -25,8 +25,18 @@ exports.handler = async (event) => {
       return {
         statusCode: 400,
         headers,
-        body: JSON.stringify({ message: "Заповніть обов'язкові поля." }),
+        body: JSON.stringify({
+          message: "Заповніть обов'язкові поля.",
+        }),
       };
+    }
+
+    const token = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
+
+    if (!token || !chatId) {
+      console.error("Missing Telegram environment variables");
+      throw new Error("Telegram configuration is missing");
     }
 
     const message = [
@@ -35,8 +45,8 @@ exports.handler = async (event) => {
       `👤 Ім'я: ${name}`,
       `🎂 Вік дитини: ${age}`,
       `📚 Рівень англійської: ${level || "Не вказано"}`,
-      `💬 Контакт для зв'язку: ${contact}`,
-      `📝 Формат навчання: ${format || "Не вказано"}`,
+      `💬 Контакт: ${contact}`,
+      `📝 Формат: ${format || "Не вказано"}`,
       "",
       `📩 Дата: ${new Date().toLocaleString("uk-UA", {
         timeZone: "Europe/Kyiv",
@@ -44,12 +54,14 @@ exports.handler = async (event) => {
     ].join("\n");
 
     const response = await fetch(
-      `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,
+      `https://api.telegram.org/bot${token}/sendMessage`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
-          chat_id: process.env.TELEGRAM_CHAT_ID,
+          chat_id: chatId,
           text: message,
         }),
       }
@@ -58,15 +70,25 @@ exports.handler = async (event) => {
     const result = await response.json();
 
     if (!response.ok || !result.ok) {
+      console.error("Telegram API error:", {
+        status: response.status,
+        description: result.description || "Unknown error",
+      });
+
       throw new Error("Telegram delivery failed");
     }
 
     return {
       statusCode: 200,
       headers,
-      body: JSON.stringify({ message: "Заявку успішно надіслано!" }),
+      body: JSON.stringify({
+        message: "Заявку успішно надіслано!",
+      }),
     };
+
   } catch (error) {
+    console.error("Application submission error:", error.message);
+
     return {
       statusCode: 500,
       headers,
