@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -5,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="ALORA — онлайн-школа англійської для дітей 5–13 років.">
     <title>ALORA — English is your universe</title>
+
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +27,7 @@
         <a href="#pricing">Ціни</a>
     </nav>
 
-    <a href="#trial" class="header-button">Безкоштовний урок ↗</a>
+    <a href="#contact" class="header-button">Безкоштовний урок ↗</a>
 </header>
 
 <main>
@@ -47,7 +49,7 @@
         </p>
 
         <div class="hero-buttons">
-            <a href="#trial" class="primary-button">
+            <a href="#contact" class="primary-button">
                 Спробувати безкоштовно →
             </a>
             <a href="#about" class="secondary-button">
@@ -196,7 +198,7 @@
                 пісні, історії, рухливі активності
                 та цікаві завдання.
             </p>
-            <a href="#trial">Дізнатися більше →</a>
+            <a href="#contact">Дізнатися більше →</a>
         </article>
 
         <article class="program-card teens-card">
@@ -208,7 +210,7 @@
                 комунікацію, інтерактивні завдання
                 та творчі проєкти.
             </p>
-            <a href="#trial">Дізнатися більше →</a>
+            <a href="#contact">Дізнатися більше →</a>
         </article>
 
     </div>
@@ -281,7 +283,6 @@
 
     </div>
 </section>
-
 
 <!-- PRICING -->
 <section class="pricing section" id="pricing">
@@ -442,7 +443,6 @@
 
 </section>
 
-
 <!-- HOW IT WORKS -->
 <section class="steps section">
     <div class="section-heading">
@@ -504,14 +504,66 @@
     <h2>Почнемо знайомство?</h2>
 
     <p class="section-description">
-        Напишіть нам, і ми допоможемо підібрати
-        відповідний формат навчання для вашої дитини.
+        Залиште заявку, і ми допоможемо підібрати
+        найкращий формат навчання для вашої дитини.
     </p>
 
-    <div class="contact-placeholder">
-        <p>Тут незабаром з'являться наші контакти та форма запису.</p>
-        <span>Instagram · Telegram · Email</span>
-    </div>
+    <form id="application-form" class="application-form">
+
+        <label for="parent-name">Ім'я одного з батьків</label>
+        <input
+            type="text"
+            id="parent-name"
+            name="name"
+            placeholder="Як до вас звертатися?"
+            required
+        >
+
+        <label for="child-age">Вік дитини</label>
+        <select id="child-age" name="age" required>
+            <option value="">Оберіть вік</option>
+            <option value="5–8 років">5–8 років</option>
+            <option value="9–13 років">9–13 років</option>
+        </select>
+
+        <label for="english-level">Рівень англійської</label>
+        <select id="english-level" name="level">
+            <option value="">Поки не знаю</option>
+            <option value="Початківець">Початківець</option>
+            <option value="Elementary">Elementary</option>
+            <option value="Pre-Intermediate">Pre-Intermediate</option>
+            <option value="Intermediate або вище">Intermediate або вище</option>
+        </select>
+
+        <label for="contact-info">Ваш номер телефону або Telegram</label>
+        <input
+            type="text"
+            id="contact-info"
+            name="contact"
+            placeholder="+380... або @username"
+            required
+        >
+
+        <label for="lesson-format">Бажаний формат занять</label>
+        <select id="lesson-format" name="format">
+            <option value="">Ще не визначилися</option>
+            <option value="Індивідуальні">Індивідуальні</option>
+            <option value="Мінігрупа">Мінігрупа</option>
+            <option value="Групові">Групові</option>
+        </select>
+
+        <button type="submit" class="primary-button">
+            Надіслати заявку →
+        </button>
+
+        <p id="form-status" role="status" aria-live="polite"></p>
+
+        <small class="form-privacy">
+            Надсилаючи форму, ви погоджуєтеся на використання
+            вказаних контактних даних для відповіді щодо навчання.
+        </small>
+
+    </form>
 </section>
 
 </main>
