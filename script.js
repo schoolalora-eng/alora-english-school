@@ -1,8 +1,8 @@
 
+
 document.addEventListener("DOMContentLoaded", () => {
     console.log("Welcome to ALORA!");
 
-    // Кнопка в шапці сайту
     const contactButton = document.querySelector(".header-button");
 
     if (contactButton) {
@@ -11,66 +11,53 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Форма заявки
-    const applicationForm = document.querySelector("#application-form");
-    const formStatus = document.querySelector("#form-status");
+    const form = document.querySelector("#application-form");
+    const status = document.querySelector("#form-status");
 
-    if (applicationForm) {
-        applicationForm.addEventListener("submit", async (event) => {
-            event.preventDefault();
+    if (!form) return;
 
-            const submitButton = applicationForm.querySelector(
-                'button[type="submit"]'
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const button = form.querySelector('button[type="submit"]');
+        button.disabled = true;
+        button.textContent = "Надсилаємо...";
+
+        const formData = {
+            name: form.elements.name.value.trim(),
+            age: form.elements.age.value,
+            level: form.elements.level.value,
+            contact: form.elements.contact.value.trim(),
+            format: form.elements.format.value
+        };
+
+        try {
+            const response = await fetch(
+                "/.netlify/functions/submit-application",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                }
             );
 
-            const formData = new FormData(applicationForm);
+            const result = await response.json();
 
-            const application = {
-                name: formData.get("name"),
-                age: formData.get("age"),
-                level: formData.get("level"),
-                contact: formData.get("contact"),
-                format: formData.get("format")
-            };
-
-            submitButton.disabled = true;
-            submitButton.textContent = "Надсилаємо...";
-
-            formStatus.textContent = "";
-
-            try {
-                const response = await fetch(
-                    "/.netlify/functions/submit-application",
-                    {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify(application)
-                    }
-                );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(result.error || "Помилка надсилання");
-                }
-
-                formStatus.textContent =
-                    "Дякуємо! Вашу заявку успішно надіслано 💜";
-
-                applicationForm.reset();
-
-            } catch (error) {
-                console.error("Form error:", error);
-
-                formStatus.textContent =
-                    "Не вдалося надіслати заявку. Спробуйте ще раз.";
-
-            } finally {
-                submitButton.disabled = false;
-                submitButton.textContent = "Надіслати заявку →";
+            if (!response.ok) {
+                throw new Error(result.message || "Не вдалося надіслати заявку");
             }
-        });
-    }
+
+            status.textContent = "Дякуємо! Вашу заявку надіслано. Ми скоро зв'яжемося з вами.";
+            form.reset();
+
+        } catch (error) {
+            console.error("Form error:", error);
+            status.textContent = "Не вдалося надіслати заявку. Спробуйте ще раз або зв'яжіться з нами.";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Надіслати заявку →";
+        }
+    });
 });
